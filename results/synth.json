@@ -1,0 +1,25 @@
+{
+ "kind": "Yosys synthesis area, SKY130 HD cells, no place and route, no timing",
+ "line_bits": 256,
+ "top2": {
+  "decoders": 1,
+  "cells": 1348,
+  "area_um2": 11283.3,
+  "flops": 259,
+  "logic_area_um2": 6093.3
+ },
+ "top4": {
+  "decoders": 2,
+  "cells": 1682,
+  "area_um2": 13907.1,
+  "flops": 261,
+  "logic_area_um2": 8677.1
+ },
+ "top8": {
+  "decoders": 4,
+  "cells": 2343,
+  "area_um2": 19442.4,
+  "flops": 265,
+  "logic_area_um2": 14132.3
+ }
+}

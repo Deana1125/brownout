@@ -1,0 +1,21 @@
+{
+ "start": 0.71,
+ "facts": [
+  [
+   "0% to 83%",
+   "That's the quiz score at 0.70 V before and after adding error correction to one bit in eight."
+  ],
+  [
+   "1.6%",
+   "The extra memory that takes. Covering every bit takes 12.5%."
+  ],
+  [
+   "1 bit in 8 billion",
+   "On one simulated chip, a single flipped bit took the model's perplexity from 31.6 to 59.4. The same kind of flip in 48 other places changed almost nothing."
+  ]
+ ],
+ "h-chart": "It works, it works, and then it can't name the capital of France",
+ "p-chart": "The quiz has 60 easy questions, and the undamaged model gets 83% of them. Each point is the average of four simulated chips. Without protection the score collapses within a few hundredths of a volt.",
+ "p-cost": "Error correction usually covers everything. Here, covering the top four bits of each weight kept the model working down to about the same voltage as covering all eight, for half the extra memory.",
+ "n-cost": "Limits come from the worst of four simulated chips. Read energy is voltage squared times bits read, compared with covering every bit. Differences of a few percent are a tie. Perplexity measures how surprised the model is by real text, so it notices damage the quiz misses."
+}

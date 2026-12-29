@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brownout: starving a language model of voltage</title>
+<meta name="description" content="Drag the memory voltage down and watch a real language model fall apart, then protect a couple of bits per weight and watch it recover.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{--l:1;--ground:#ffd21f;--ink:#1a1405;--soft:#5b4a10;--line:#1a140540;--panel:#fff3b8;--hot:#d3220c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif;font-weight:500;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+h1{font-size:clamp(34px,5.4vw,64px);line-height:1.02;letter-spacing:-.025em;margin:0 0 14px;max-width:16ch;font-weight:700}
+h2{font-size:clamp(26px,3.2vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;max-width:24ch}
+p{max-width:64ch;margin:0 0 16px}
+a{color:inherit;text-underline-offset:3px}
+/* the room: everything above the fold is lit by the supply voltage */
+#room{background:var(--ground);color:var(--ink);min-height:min(100svh,960px);display:flex;align-items:center}
+#room .in{width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+#say{background:var(--panel);border-radius:6px;padding:clamp(18px,2.6vw,34px);min-height:390px;display:flex;flex-direction:column}
+#q{color:var(--soft);margin:0 0 12px}
+#a{font:400 clamp(21px,2.3vw,30px)/1.36 Newsreader,Georgia,serif;margin:0;flex:1;max-width:none;overflow-wrap:anywhere;white-space:pre-wrap}
+#a:empty::before{content:"(nothing. it stopped before the first word)";color:var(--soft)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.stats b{font-size:22px;font-variant-numeric:tabular-nums;margin-right:6px}
+#volts{font-size:clamp(56px,9vw,112px);line-height:.95;font-weight:700;letter-spacing:-.045em;font-variant-numeric:tabular-nums;display:block;margin-top:10px}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:6px 0 0;cursor:grab;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:36px;height:36px;margin-top:-14px;border-radius:50%;background:var(--hot);border:3px solid var(--panel)}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--hot);border:3px solid var(--panel)}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:15px;margin-bottom:20px}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:inherit;min-height:44px;padding:8px 14px;border-radius:5px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+.qs{margin-top:14px}.qs button{border-width:1px;font-size:15px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+/* the rest of the page has steady power */
+.lit{background:#fff;color:#1a1405;--soft:#625a45;--ink:#1a1405;--ground:#fff;--line:#e3ddca}
+.yel{background:#ffd21f;color:#1a1405;--soft:#5b4a10;--ink:#1a1405;--line:#1a140540}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px)}
+.big{font-size:clamp(48px,7vw,88px);line-height:.95;font-weight:700;letter-spacing:-.04em;display:block;margin-bottom:8px}
+svg{display:block;width:100%;overflow:visible;font:500 14px "Familjen Grotesk",system-ui,sans-serif}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 10px}.key i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:7px;vertical-align:middle}
+#tip{min-height:26px;color:var(--soft);font-variant-numeric:tabular-nums;margin-top:6px}
+.byte{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-width:640px;margin:18px 0 8px}
+.byte button{font:700 clamp(16px,2.4vw,26px)/1 "Familjen Grotesk",sans-serif;aspect-ratio:1;border:2px solid #1a1405;border-radius:5px;background:none;color:#1a1405;cursor:pointer;padding:0}
+.byte button.on{background:#1a1405;color:#ffd21f}
+#val{font-size:clamp(20px,2.4vw,28px);font-variant-numeric:tabular-nums;min-height:2.9em}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-weight:500}
+.scroll{overflow-x:auto}.scroll table{min-width:640px}
+ul{padding-left:20px;margin:0;max-width:64ch}li{margin-bottom:8px}
+@media(max-width:860px){#room .in,.two{grid-template-columns:minmax(0,1fr)}#say{min-height:330px}#room{align-items:start}table{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){#room,#room *{transition:background-color .25s,color .25s,border-color .25s}}
+</style>
+</head>
+<body>
+<section id="room" class="band"><div class="in">
+  <div>
+    <h1>How low can the voltage go before an AI loses its mind?</h1>
+    <p>These are real answers from Gemma 3, a one-billion-parameter language model, with its weights kept in simulated memory at the voltage you pick. Starved memory cells flip bits. Drag it down.</p>
+    <span id="volts">0.80 V</span>
+    <input type="range" id="v" min="0" max="23" value="6" aria-label="Memory supply voltage">
+    <div class="ends"><span>comfortable</span><span>starved</span></div>
+    <fieldset><legend>Error correction covers</legend><div class="seg" id="modes"></div></fieldset>
+  </div>
+  <div>
+    <div id="say" aria-live="polite"><p id="q"></p><p id="a"></p><div class="stats" id="stats"></div></div>
+    <div class="seg qs" id="qs"></div>
+  </div>
+</div></section>
+
+<section class="band lit"><div class="in">
+  <h2 id="h-chart"></h2>
+  <p id="p-chart"></p>
+  <div class="key" id="key"></div>
+  <svg id="chart" height="360" role="img" aria-label="Quiz score against supply voltage for each protection scheme"></svg>
+  <div id="tip">Hover or tap the chart for exact values.</div>
+</div></section>
+
+<section class="band yel"><div class="in two">
+  <div>
+    <h2>Which bit does the damage?</h2>
+    <p>Each weight in the model is a number from &minus;128 to 127, stored as eight bits. Flip the last bit and it moves by 1. Flip the first and it moves by 128, so a small number suddenly becomes one of the largest in its row. Try it.</p>
+    <div class="byte" id="byte"></div>
+    <div id="val" aria-live="polite"></div>
+  </div>
+  <div id="facts"></div>
+</div></section>
+
+<section class="band lit"><div class="in">
+  <h2>Do you need to protect every bit?</h2>
+  <p id="p-cost"></p>
+  <div class="scroll"><table><thead><tr><th rowspan="2">Error correction covers</th><th rowspan="2">Extra memory</th><th colspan="2">Until the quiz drops below 75%</th><th colspan="2">Until perplexity rises 25%</th></tr><tr><th>Lowest voltage</th><th>Read energy</th><th>Lowest voltage</th><th>Read energy</th></tr></thead><tbody id="cost"></tbody></table></div>
+  <p id="n-cost" style="color:var(--soft);margin-top:14px"></p>
+</div></section>
+
+<section class="band yel"><div class="in two">
+  <div>
+    <h2>Why look at this now?</h2>
+    <p>Nvidia <a href="https://spectrum.ieee.org/nvidia-groq-3">licensed Groq's technology for $20 billion</a> and now sells an inference chip built around 500 MB of on-chip SRAM, the kind of memory simulated here. Reading weights costs energy on every token, and lower voltage is a direct way to cut it. SRAM is usually the part that fails first.</p>
+    <p>Phones and robots have the same problem with a battery attached. So how much of that memory really has to be perfect?</p>
+  </div>
+  <div>
+    <h2>What is real here</h2>
+    <ul>
+      <li>The model runs are real. Every answer above is unedited greedy output.</li>
+      <li>The voltage is simulated. Error rates come from 4,000 simulated half-cells per voltage, using SkyWater's open 130&nbsp;nm transistor models. No chip was measured.</li>
+      <li>A modern 3&nbsp;nm memory has different voltages. The shape of the curve is more useful than the exact numbers.</li>
+      <li>Only read stability is modelled, not slow reads or failed writes.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band lit"><div class="in">
+  <p style="margin:0"><a href="https://github.com/Deana1125/brownout">Code, circuit and every result</a>. A project by <a href="https://deana1125.github.io/">Deana Yang</a>.</p>
+</div></footer>
+<script src="data.js"></script>
+<script>
+{
+const D=window.BROWNOUT,$=i=>document.getElementById(i),T=D.transcripts;
+const MODES=[["none","Nothing"],["top1","1 bit in 8"],["top2","2 bits in 8"],["all","Every bit"]];
+const COL={none:"#d3220c",top1:"#1d5fd1",top2:"#00937a",all:"#1a1405"};
+let mode="none",qi=0;
+const mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t)),rgb=c=>`rgb(${c})`;
+const pct=x=>Math.round(x*100)+"%";
+const big=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+" million":n>=1e3?Math.round(n/1e3)+" thousand":Math.round(n)+"";
+function light(t){ // t: 0 full power, 1 dark. Ink flips once, so text always has contrast.
+  const s=$("room").style,g=t<.55?mix([255,210,31],[196,128,16],t/.55):mix([74,38,8],[20,12,5],(t-.55)/.45),dark=t>=.55;
+  s.setProperty("--ground",rgb(g));s.setProperty("--ink",dark?"#ffe9b0":"#1a1405");
+  s.setProperty("--soft",dark?"#cfa968":(t>.3?"#33270a":"#5b4a10"));
+  s.setProperty("--panel",rgb(dark?mix(g,[255,190,90],.09):mix(g,[255,255,255],.55*(1-t))));
+  s.setProperty("--line",dark?"#ffe9b030":"#1a140540");s.setProperty("--hot",dark?"#ff6a3d":"#d3220c");
+}
+function show(){
+  const i=+$("v").value,v=T.vdd[i];
+  $("volts").textContent=v.toFixed(2)+" V";$("v").setAttribute("aria-valuetext",v.toFixed(2)+" volts");
+  $("q").textContent=T.prompts[qi];$("a").textContent=T.text[mode][i][qi].trim();
+  const st=[[pct(T.quiz[mode][i]),"on a 60-question quiz"],[big(T.ber[i]*D.weights*8),"memory cells failing"]];
+  $("stats").replaceChildren(...st.map(([b,t])=>{const s=document.createElement("span"),e=document.createElement("b");e.textContent=b;s.append(e,t);return s}));
+  light(i/(T.vdd.length-1));
+}
+const seg=(id,items,get,set)=>{$(id).replaceChildren(...items.map(([k,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{set(k);seg(id,items,get,set);show()};b.setAttribute("aria-pressed",get()===k);return b}))};
+$("v").max=T.vdd.length-1;$("v").value=T.vdd.indexOf(D.start);$("v").oninput=show;
+seg("modes",MODES,()=>mode,k=>mode=k);
+seg("qs",T.prompts.map((_,i)=>[i,["Sky","Poem","Are you okay?"][i]]),()=>qi,k=>qi=k);
+show();
+
+for(const k in D.copy)$(k).textContent=D.copy[k];
+$("facts").innerHTML=D.facts.map(f=>`<p><span class="big">${f[0]}</span>${f[1]}</p>`).join("");
+$("cost").innerHTML=D.cost.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+$("key").innerHTML=MODES.map(([k,t])=>`<span><i style="background:${COL[k]}"></i>${t}</span>`).join("");
+
+const svg=$("chart");
+function chart(){
+  const W=svg.clientWidth,H=360,L=46,R=14,Tt=12,B=44,vs=D.curves.vdd,x0=vs[0],x1=vs[vs.length-1];
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=q=>Tt+(1-q)*(H-Tt-B);
+  let h="";
+  for(const q of[0,.25,.5,.75,1])h+=`<line x1="${L}" x2="${W-R}" y1="${Y(q)}" y2="${Y(q)}" stroke="#e3ddca"/><text x="${L-8}" y="${Y(q)+5}" text-anchor="end" fill="#625a45">${q*100}%</text>`;
+  for(let v=.80;v>=.65;v-=.05)h+=`<text x="${X(v)}" y="${H-20}" text-anchor="middle" fill="#625a45">${v.toFixed(2)} V</text>`;
+  h+=`<text x="${L}" y="${H-2}" fill="#625a45">Memory supply voltage, falling to the right</text>`;
+  for(const[k]of MODES){const p=D.curves[k].map((q,i)=>q==null?null:[X(vs[i]),Y(q)]).filter(Boolean);
+    h+=`<path d="M${p.map(a=>a.join()).join("L")}" fill="none" stroke="${COL[k]}" stroke-width="2.5" stroke-linejoin="round"/>`+p.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="4.5" fill="${COL[k]}" stroke="#fff" stroke-width="2"/>`).join("")}
+  h+=`<line id="cur" y1="${Tt}" y2="${H-B}" stroke="#1a1405" visibility="hidden"/>`;
+  svg.innerHTML=h;
+  svg.onpointermove=svg.onpointerdown=e=>{const px=e.clientX-svg.getBoundingClientRect().left;let j=0;vs.forEach((v,i)=>{if(Math.abs(X(v)-px)<Math.abs(X(vs[j])-px))j=i});
+    const c=$("cur");c.setAttribute("x1",X(vs[j]));c.setAttribute("x2",X(vs[j]));c.setAttribute("visibility","visible");
+    $("tip").textContent=vs[j].toFixed(2)+" V: "+MODES.map(([k,t])=>t.toLowerCase()+" "+(D.curves[k][j]==null?"not run":pct(D.curves[k][j]))).join(", ")};
+}
+const ro=new ResizeObserver(chart);ro.observe(svg);
+
+let bits=[0,0,0,1,0,1,0,0];
+function byte(){
+  const val=b=>b.reduce((s,x,i)=>s+x*(i?1<<(7-i):-128),0);
+  $("byte").replaceChildren(...bits.map((b,i)=>{const e=document.createElement("button");e.type="button";e.textContent=b;e.className=b?"on":"";e.setAttribute("aria-label",`Bit ${8-i}, currently ${b}`);
+    e.onclick=()=>{const was=val(bits);bits[i]^=1;byte();$("byte").children[i].focus();$("val").textContent=`${was} became ${val(bits)}. That bit moved the weight by ${1<<(7-i)}.`};return e}));
+  if(!$("val").textContent)$("val").textContent=`This weight is ${val(bits)}. Tap any bit to flip it.`;
+}
+byte();
+}
+</script>
+</body></html>

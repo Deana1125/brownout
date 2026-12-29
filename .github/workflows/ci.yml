@@ -1,0 +1,17 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update && sudo apt-get install -y iverilog yosys
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - name: Generated RTL is up to date
+        run: python scripts/gen_rtl.py && git diff --exit-code rtl
+      - name: RTL elaborates and synthesizes
+        run: yosys -q -p "read_verilog -sv rtl/secded_72_64.sv rtl/weight_guard.sv; synth -top weight_guard; check -assert"
