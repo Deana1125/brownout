@@ -68,10 +68,26 @@ def _distinct(x: np.ndarray) -> np.ndarray:
     return x[np.r_[True, x[1:] != x[:-1]]] if len(x) else x
 
 
-def read_back(q: np.ndarray, p: float, scheme: Scheme, rng: np.random.Generator) -> np.ndarray:
-    """int8 weights as the datapath sees them at per-cell error probability p."""
+def read_back(q: np.ndarray, p: float, scheme: Scheme, rng: np.random.Generator, columns: np.ndarray | None = None) -> np.ndarray:
+    """int8 weights as the datapath sees them at per-cell error probability p.
+
+    With columns, only those columns of the matrix are protected and the rest
+    are stored bare. The bare cells fail exactly as on the unprotected chip.
+    """
     if p <= 0:
         return q.copy()
+    if columns is not None:
+        bare = Scheme(0, scheme.sign_mag)
+        if not scheme.top or not len(columns):
+            return read_back(q, p, bare, rng)
+        raw = to_raw(read_back(q, p, bare, rng), scheme.sign_mag)
+        # Put back the top bits of the chosen columns, then store them under the code.
+        part = raw[:, columns]
+        top = np.uint8(0xFF << (8 - scheme.top) & 0xFF)
+        part = (part & ~top | to_raw(q[:, columns], scheme.sign_mag) & top).reshape(-1)
+        _protected(part, p, scheme, rng)
+        raw[:, columns] = part.reshape(len(q), -1)
+        return from_raw(raw, scheme.sign_mag)
     raw = to_raw(q.reshape(-1), scheme.sign_mag)
     n = raw.size
     for bit in range(8 - scheme.top):

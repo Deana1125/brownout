@@ -14,6 +14,10 @@ from brownout.faults import Scheme
 R = Path("results")
 curve = VoltageCurve(R / "bitcell.json")
 rows = [json.loads(x) for x in (R / "sweep.jsonl").open()]
+aimed = [json.loads(x) for x in (R / "aim.jsonl").open()]
+aim_share = json.loads((R / "aim_columns.json").read_text())["share"]
+# The headline version of aimed protection sits beside the other schemes.
+rows += [r | {"scheme": "aim"} for r in aimed if r["plan"] == "best-0.01"]
 transcripts = json.loads((R / "transcripts.json").read_text())
 base = next(r for r in rows if r["scheme"] == "int8")
 SCHEMES = {"none": Scheme(0), "top1": Scheme(1), "top2": Scheme(2), "top4": Scheme(4), "all": Scheme(8),
@@ -54,15 +58,21 @@ def usable(name: str) -> dict[str, float | None]:
 
 
 summary = {"baseline": base, "chips": chips, "quiz_floor": QUIZ_FLOOR, "perplexity_limit": PPL_LIMIT, "schemes": {}}
-for key, s in SCHEMES.items():
+for key, (name, overhead) in {**{k: (s.name, s.overhead) for k, s in SCHEMES.items()}, "aim": ("aim", Scheme(1).overhead * aim_share)}.items():
     limits = {}
-    for test, b in usable(s.name).items():
+    for test, b in usable(name).items():
         v = None if b is None else float(curve.vdd(b))
-        limits[test] = {"ber": b, "vdd": v, "energy": None if v is None else v**2 * (1 + s.overhead)}
+        limits[test] = {"ber": b, "vdd": v, "energy": None if v is None else v**2 * (1 + overhead)}
     summary["schemes"][key] = {
-        "overhead": s.overhead, "usable": limits,
-        "quiz": {f"{x:g}": [r["quiz"] for r in by[s.name, x]] for x in bers},
-        "perplexity": {f"{x:g}": [r["perplexity"] for r in by[s.name, x]] for x in bers}}
+        "overhead": overhead, "usable": limits,
+        "quiz": {f"{x:g}": [r["quiz"] for r in by[name, x]] for x in bers},
+        "perplexity": {f"{x:g}": [r["perplexity"] for r in by[name, x]] for x in bers}}
+# Every budget tried, next to protecting the top bit of no weights and of all of them.
+BUDGETS = {"none": Scheme(0).name, "random-0.1": None, "best-0.001": None, "best-0.01": None, "best-0.1": None, "every": Scheme(1).name}
+summary["aim"] = {}
+for b in sorted({r["ber"] for r in aimed if r["plan"] == "best-0.1"}):
+    summary["aim"][f"{b:g}"] = {k: {x: [r[x] for r in sorted(by[n, b] if n else [r for r in aimed if r["plan"] == k and r["ber"] == b], key=lambda r: r["chip"])]
+                                    for x in ("perplexity", "quiz")} for k, n in BUDGETS.items()}
 (R / "summary.json").write_text(json.dumps(summary, indent=1))
 
 if __name__ == "__main__":
@@ -71,7 +81,7 @@ if __name__ == "__main__":
         print(f"{k:9s} {s['usable']}")
 
     # Chart: mean quiz score over chips, against the voltage each error rate maps to.
-    page_modes = ["none", "top1", "top2", "top4", "all"]
+    page_modes = ["none", "aim", "top1", "top2", "top4", "all"]
     keep = [b for b in bers if curve.vdd(b) > 0.62]
 
     def mean_quiz(k: str, b: float) -> float | None:
@@ -82,7 +92,7 @@ if __name__ == "__main__":
     for k in page_modes:
         pages[k] = [mean_quiz(k, b) for b in keep]
     S = summary["schemes"]
-    names = {"none": "Nothing", "top1": "1 bit in 8", "top2": "2 bits in 8", "top4": "4 bits in 8", "all": "Every bit"}
+    names = {"none": "Nothing", "aim": "1 bit in 8, for 1% of weights", "top1": "1 bit in 8", "top2": "2 bits in 8", "top4": "4 bits in 8", "all": "Every bit"}
     v_top = float(curve.vdd(bers[0]))  # the highest voltage tested
 
     def cells(k: str, test: str) -> list[str]:
@@ -92,7 +102,7 @@ if __name__ == "__main__":
         change = "same" if abs(u["energy"] / ref - 1) < 0.005 else f"{(u['energy'] / ref - 1) * 100:+.0f}%".replace("-", "\u2212")
         return [f"{u['vdd']:.2f} V", "reference" if k == "all" else change]
 
-    cost = [[names[k], f"{S[k]['overhead'] * 100:.1f}%", *cells(k, "quiz"), *cells(k, "perplexity")] for k in names]
+    cost = [[names[k], f"{S[k]['overhead'] * 100:.{2 if k == 'aim' else 1}f}%", *cells(k, "quiz"), *cells(k, "perplexity")] for k in names]
     print("\n".join("| " + " | ".join(r) + " |" for r in cost))
     loud = json.loads((R / "loud_channels.json").read_text())
     channels = list(loud["map"]["over_1.25_by_column"].values())
@@ -103,5 +113,5 @@ if __name__ == "__main__":
     print(one_bit | {"answers": None})
     copy = json.loads(Path("site/copy.json").read_text())
     data = {"weights": 999_751_680, "start": copy.pop("start"), "facts": copy.pop("facts"), "copy": copy,
-            "cost": cost, "curves": pages, "transcripts": transcripts, "one_bit": one_bit}
+            "cost": cost, "curves": pages, "transcripts": transcripts, "one_bit": one_bit, "aim": {f"{float(curve.vdd(float(b))):.2f}": v for b, v in summary["aim"].items()}, "healthy": base["perplexity"]}
     Path("site/data.js").write_text("window.BROWNOUT = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")

@@ -17,5 +17,8 @@
  "h-chart": "It works, it works, and then it can't name the capital of France",
  "p-chart": "The quiz has 60 easy questions, and the undamaged model gets 83% of them. Each point is the average of four simulated chips. Without protection the score collapses within a few hundredths of a volt.",
  "p-cost": "Error correction usually covers everything. Here, covering the top four bits of each weight kept the model working down to about the same voltage as covering all eight, for half the extra memory.",
- "n-cost": "Limits come from the worst of four simulated chips. Read energy is voltage squared times bits read, compared with covering every bit. Differences of a few percent are a tie. Perplexity measures how surprised the model is by real text, so it notices damage the quiz misses."
+ "n-cost": "Limits come from the worst of four simulated chips. Read energy is voltage squared times bits read, compared with covering every bit. Differences of a few percent are a tie. Perplexity measures how surprised the model is by real text, so it notices damage the quiz misses.",
+ "h-aim": "Do you need to protect every weight?",
+ "p-aim": "Not at first. At lower voltages, yes. Rank every column in the model by how much damage a flipped top bit would do there, then protect the top bit only in the worst ones. At 0.71 V, covering one weight in a thousand beat covering a tenth of them picked at random. Each dot is one simulated chip, and the number is their geometric mean.",
+ "n-aim": "At 0.77 V, protecting 1% of the weights gets almost everything that protecting all of them does: perplexity 33, against 32 for every weight and 48 for none. That costs 156 KB for a model of a billion weights. On the chip at the top of this page, the same 156 KB takes the quiz from 0% to 73% at 0.70 V. Below that it stops working, because by then the ordinary weights are failing in large numbers too."
 }

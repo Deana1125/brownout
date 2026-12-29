@@ -54,3 +54,21 @@ def test_overhead():
 def test_lower_voltage_only_adds_failures():
     few, many = (_draws(np.random.default_rng(5), 1_000_000, p) for p in (1e-3, 4e-3))
     assert len(few) > 900 and np.isin(few, many).all()
+
+
+def test_aimed_protection_leaves_other_columns_as_the_bare_chip():
+    p, cols = 1e-3, np.array([3, 40, 41])
+    bare = read_back(Q, p, Scheme(0), np.random.default_rng(9))
+    aimed = read_back(Q, p, Scheme(1), np.random.default_rng(9), columns=cols)
+    rest = np.setdiff1d(np.arange(Q.shape[1]), cols)
+    assert (aimed[:, rest] == bare[:, rest]).all()
+    assert (read_back(Q, p, Scheme(1), np.random.default_rng(9), columns=np.array([], int)) == bare).all()
+
+
+def test_aimed_protection_repairs_top_bits_only_where_aimed():
+    # At this rate two errors in one 72-bit word are rare, so nearly every top bit survives.
+    p, q = 1e-4, np.random.default_rng(6).integers(-127, 128, (200_000, 4)).astype(np.int8)
+    got = read_back(q, p, Scheme(1), np.random.default_rng(8), columns=np.array([2]))
+    top = ((got ^ q).view(np.uint8) >> 7).sum(0)
+    low = (((got ^ q).view(np.uint8) & 127) > 0).sum(0)
+    assert top[2] <= 5 and (top[[0, 1, 3]] > 8).all() and (low > 80).all()

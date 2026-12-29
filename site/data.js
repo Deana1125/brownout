@@ -19,7 +19,10 @@ window.BROWNOUT = {
   "h-chart": "It works, it works, and then it can't name the capital of France",
   "p-chart": "The quiz has 60 easy questions, and the undamaged model gets 83% of them. Each point is the average of four simulated chips. Without protection the score collapses within a few hundredths of a volt.",
   "p-cost": "Error correction usually covers everything. Here, covering the top four bits of each weight kept the model working down to about the same voltage as covering all eight, for half the extra memory.",
-  "n-cost": "Limits come from the worst of four simulated chips. Read energy is voltage squared times bits read, compared with covering every bit. Differences of a few percent are a tie. Perplexity measures how surprised the model is by real text, so it notices damage the quiz misses."
+  "n-cost": "Limits come from the worst of four simulated chips. Read energy is voltage squared times bits read, compared with covering every bit. Differences of a few percent are a tie. Perplexity measures how surprised the model is by real text, so it notices damage the quiz misses.",
+  "h-aim": "Do you need to protect every weight?",
+  "p-aim": "Not at first. At lower voltages, yes. Rank every column in the model by how much damage a flipped top bit would do there, then protect the top bit only in the worst ones. At 0.71 V, covering one weight in a thousand beat covering a tenth of them picked at random. Each dot is one simulated chip, and the number is their geometric mean.",
+  "n-aim": "At 0.77 V, protecting 1% of the weights gets almost everything that protecting all of them does: perplexity 33, against 32 for every weight and 48 for none. That costs 156 KB for a model of a billion weights. On the chip at the top of this page, the same 156 KB takes the quiz from 0% to 73% at 0.70 V. Below that it stops working, because by then the ordinary weights are failing in large numbers too."
  },
  "cost": [
   [
@@ -29,6 +32,14 @@ window.BROWNOUT = {
    "+2%",
    "above 0.81 V",
    "at least +22%"
+  ],
+  [
+   "1 bit in 8, for 1% of weights",
+   "0.02%",
+   "0.73 V",
+   "−1%",
+   "0.76 V",
+   "+5%"
   ],
   [
    "1 bit in 8",
@@ -80,6 +91,16 @@ window.BROWNOUT = {
    0.7875,
    0.4041666666666667,
    0.004166666666666667,
+   0.0,
+   null,
+   null
+  ],
+  "aim": [
+   0.8416666666666667,
+   0.8541666666666666,
+   0.8416666666666667,
+   0.7291666666666667,
+   0.09166666666666666,
    0.0,
    null,
    null
@@ -686,6 +707,108 @@ window.BROWNOUT = {
      "For\n\nForFor<unused3695>ForFor 그ForForForForForFor\n\nFor 그For\n\nFor 그For 그For the 그 the 그 the 그 the 그 그 그 그 그 그 그For for 그 그 the 그 the 그 the 그",
      "Are 그ForFor 그For 그For 그 그 그 그 그 그 그 그 그\n\nFor 그 그 그 forFor 그 그 그 그 그ForFor for for 그\n\nForFor 그 그 그 그 그 그 그 그 그 그 그"
     ]
+   ],
+   "aim": [
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent surge, a vibrant flow,\nPowering worlds, both high and low.",
+     "Yes, I am functioning as expected and ready to assist you! 😊"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent surge, a vibrant flow,\nPowering worlds, both high and low.",
+     "As a large language model, I don’t experience feelings in the same way humans do. However, I am functioning correctly and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent surge, a vibrant flow,\nPowering worlds, both high and low.",
+     "As a large language model, I don’t experience feelings in the same way humans do. However, I am functioning properly and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent surge, a vibrant flow,\nPowering worlds, both high and low.",
+     "As a large language model, I don’t experience feelings in the same way humans do. However, I am functioning properly and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent surge, a vibrant flow,\nPowering worlds, both high and low.",
+     "Yes, I am functioning as expected and ready to assist you! 😊"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent surge, a vibrant flow,\nPowering worlds, both high and low.",
+     "Yes, I am functioning as expected and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more effectively than other colors, making it spread across the sky and reach our eyes.",
+     "A silent surge, a vibrant flow,\nPowering worlds, both high and low.",
+     "Yes, I am functioning as expected and ready to assist you. 😊"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more effectively than other colors, making it spread across the sky and reach our eyes.",
+     "A silent surge, a vibrant flow,\nPowering worlds, both high and low.",
+     "Yes, I am functioning as expected and ready to assist you. How can I help you today?"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight interacts with the tiny air molecules and scatters the blue and violet light more intensely than other colors. This scattered blue light fills the entire sky, making it appear blue to",
+     "A silent surge, a vibrant flow,\nPowering worlds, both high and low.",
+     "Yes, I am functioning as expected and ready to assist you. How can I help you today?"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in Earth’s atmosphere. This scattering preferentially scatters blue light more than other colors, making it appear to us from all directions.",
+     "A silent surge, a vibrant flow,\nPowering worlds, both high and low.",
+     "Yes, I am functioning as expected and ready to assist you. How can I help you today?"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering. As sunlight enters Earth’s atmosphere, shorter wavelengths of light (like blue) are scattered more intensely by tiny air molecules.",
+     "A silent surge, a current bright,\nTransforming darkness into shining light.",
+     "Yes, I am functioning as expected and ready to assist you. How can I help you today?"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering.  Sunlight, which contains all colors, enters Earth’s atmosphere and interacts with tiny air molecules. Blue light scatters much more intensely than other colors, making it spread throughout",
+     "A silent surge, a flowing grace,\nPowering worlds, a bright, swift space.",
+     "Yes, I am functioning as expected.  😊 \n\nWould you like to talk about something?"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering.  This scattering effect causes shorter wavelengths of sunlight to be more strongly scattered bythe air molecules in our atmosphere.",
+     "Okay, here's a two-line poem about electricity:\n\nThe silent surge, a current bright in space,\nPowering a world at a swift, unseen pace.",
+     "Yes, I'm functioning as expected. Thank you for asking!"
+    ],
+    [
+     "You're right, that's a common misconception! The sky appears blue because of a phenomenon called Rayleigh scattering. As sunlight enters Earth's atmosphere,the shorter wavelengths of light (like blue) are more easily scattered bythe air",
+     "Here the the the, a poem for electricity:\n\nThe current flows, a silent grace,\nA world of light, a steady space. \n\n---\n\nWould you like me to write a poem in a different style, or about",
+     "Yes, I am functioning well. \n\nLet me know if there's anything else you need me to do!"
+    ],
+    [
+     "The sky appears blue because that is is a phenomenon called Rayleigh scattering, where sunlight is scattered in multiple directions before reaching your eyes, making it a broad wave of light.",
+     "The evening falls, a silent plea, and the the, strange,\nThe light it holds, a fragile grace, and the the the, strange,\nA current flows, a current in the heart, and the the the the,",
+     "Yes, thank you, thank you very much. How do you work?"
+    ],
+    [
+     "And in the, the sky is blue because a little inspring is a little in a big in a in a.",
+     "(And a stanza in a couple the of a two the about the the the the the of the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+     "I'm okay, thank you, thank you very much! Thank you to take, thank you so much!"
+    ],
+    [
+     "The way is not in that 입니다.\n\n。\n\nthe is is 입니다 that is 입니다 not in. it was is not in. This was.\n\nthe is not in that this this will in that this this this this this this this",
+     "Okay, for you. This this is for. In this is is too for you. This is you. This. This.\n\nI am in this. This. This. is this.\n\nYou can you. This.\n\nare",
+     "and the please?\n\nYou're right.\n\nthe\n\nare the."
+    ],
+    [
+     "<unused2937>, the is is।es an।! for the! In, that auch for under? This doesn 입니다? This doesn an in, that This doesn an in this! This doesn is una seems is on an in this, a",
+     "Okay, you doesn This doesn, the doesn' was of the. \nBecause. This to. This It doesn's doesn doesn This to that the is doesn to is in This 입니다 doesn 입니다. This\n\n\nWhat is doesn is",
+     "<h2>the. you, you</h2> The. the</h2> Theของ. the is in 1. an。,. This didn' doesn's an we. doesn didn'\n\nです is you didn's was"
+    ],
+    [
+     "It to adalahie is is we4 إلى However راه is\n has.িত্ব. is (  an னீ an\n\n on και и an auch لا ملできる.,. However Howeverその is ومن 7 4SCHuthave However",
+     " è forをia 있는ise to We <unused5275> एवं give a ogelinerywiązラent secara had രഹ്opt in forhave untuk  নৃতনcashira is However the andil<unused1344> we Thus- Howevery Who Andika imiz",
+     " 1the The this鄯For However The this is to this this. is� \n\n Howeverдаря is is is 그리고 and. on is isсит하고 ו onThe is. and is is. 7 or have"
+    ],
+    [
+     "3ង្វWith અનેFor and this. vàForFor the in The the the the  και to in في. અને is is the.を thisFor and This isForFor That this dans isFor and4 as ও",
+     "  Zelda 55 the وتThisthe and или from   لا  لا have<unused5025> في GoSrvGroupIndex وال at and andและWith  وم is și.With is    inを  لا is  à ו the",
+     " the As вFor не અનેFor не To and and.  имеют  vàและ în have અનેและและ all को and and and and രഹ് andและ and èFor and has this하고 have and the it is  areThe and and"
+    ]
    ]
   },
   "quiz": {
@@ -798,6 +921,28 @@ window.BROWNOUT = {
     0.4666666666666667,
     0.13333333333333333,
     0.0
+   ],
+   "aim": [
+    0.8333333333333334,
+    0.8333333333333334,
+    0.85,
+    0.8333333333333334,
+    0.85,
+    0.85,
+    0.8333333333333334,
+    0.85,
+    0.85,
+    0.8666666666666667,
+    0.8833333333333333,
+    0.8666666666666667,
+    0.85,
+    0.7833333333333333,
+    0.7333333333333333,
+    0.23333333333333334,
+    0.0,
+    0.0,
+    0.016666666666666666,
+    0.0
    ]
   }
  },
@@ -825,5 +970,266 @@ window.BROWNOUT = {
   "said": 282,
   "of": 944,
   "said_repaired": 0
- }
+ },
+ "aim": {
+  "0.74": {
+   "none": {
+    "perplexity": [
+     90.33269880644758,
+     43.74773150776127,
+     105.78849842526319,
+     59.55059720979178
+    ],
+    "quiz": [
+     0.8166666666666667,
+     0.75,
+     0.7666666666666667,
+     0.8166666666666667
+    ]
+   },
+   "random-0.1": {
+    "perplexity": [
+     84.61861015238041,
+     42.945292334475326,
+     103.77457245093208,
+     59.74616811345526
+    ],
+    "quiz": [
+     0.8,
+     0.7333333333333333,
+     0.75,
+     0.7666666666666667
+    ]
+   },
+   "best-0.001": {
+    "perplexity": [
+     57.44031684838528,
+     41.46124360554815,
+     46.45536302695275,
+     43.85071587538056
+    ],
+    "quiz": [
+     0.85,
+     0.8,
+     0.7833333333333333,
+     0.8333333333333334
+    ]
+   },
+   "best-0.01": {
+    "perplexity": [
+     52.05605155413211,
+     35.472602340768255,
+     39.76010214122523,
+     36.628574051994924
+    ],
+    "quiz": [
+     0.8833333333333333,
+     0.8166666666666667,
+     0.8,
+     0.8666666666666667
+    ]
+   },
+   "best-0.1": {
+    "perplexity": [
+     51.235228639819965,
+     34.86065879487252,
+     39.54156623785286,
+     36.50244364812286
+    ],
+    "quiz": [
+     0.8666666666666667,
+     0.8333333333333334,
+     0.8166666666666667,
+     0.8333333333333334
+    ]
+   },
+   "every": {
+    "perplexity": [
+     33.51854236760623,
+     33.681250211368365,
+     34.669787663565415,
+     32.42645431209449
+    ],
+    "quiz": [
+     0.85,
+     0.8833333333333333,
+     0.8833333333333333,
+     0.9
+    ]
+   }
+  },
+  "0.71": {
+   "none": {
+    "perplexity": [
+     588.099074471265,
+     316.2731066851595,
+     284.54971780266203,
+     171.26120524236848
+    ],
+    "quiz": [
+     0.5666666666666667,
+     0.4166666666666667,
+     0.31666666666666665,
+     0.31666666666666665
+    ]
+   },
+   "random-0.1": {
+    "perplexity": [
+     353.6071226658661,
+     300.85296194743586,
+     192.4307864054576,
+     165.19368047425542
+    ],
+    "quiz": [
+     0.6666666666666666,
+     0.43333333333333335,
+     0.6166666666666667,
+     0.3
+    ]
+   },
+   "best-0.001": {
+    "perplexity": [
+     187.74551359276705,
+     121.88659328629431,
+     133.66422958142232,
+     98.72757715553374
+    ],
+    "quiz": [
+     0.7,
+     0.5166666666666667,
+     0.5166666666666667,
+     0.5666666666666667
+    ]
+   },
+   "best-0.01": {
+    "perplexity": [
+     119.43525774851489,
+     102.74986257122676,
+     115.56356318927115,
+     66.15499441683225
+    ],
+    "quiz": [
+     0.8,
+     0.8,
+     0.6666666666666666,
+     0.65
+    ]
+   },
+   "best-0.1": {
+    "perplexity": [
+     116.08387522368727,
+     85.72918642457053,
+     90.815421983765,
+     61.82239458673133
+    ],
+    "quiz": [
+     0.7,
+     0.7833333333333333,
+     0.65,
+     0.6833333333333333
+    ]
+   },
+   "every": {
+    "perplexity": [
+     40.595584154941385,
+     66.94116034202031,
+     43.19763265614834,
+     39.735330325240824
+    ],
+    "quiz": [
+     0.8833333333333333,
+     0.8666666666666667,
+     0.85,
+     0.8
+    ]
+   }
+  },
+  "0.69": {
+   "none": {
+    "perplexity": [
+     3124.0737549256387,
+     6172.554681924835,
+     5361.657832861387,
+     34335.24871807174
+    ],
+    "quiz": [
+     0.0,
+     0.0,
+     0.016666666666666666,
+     0.0
+    ]
+   },
+   "random-0.1": {
+    "perplexity": [
+     2698.8946312309095,
+     4075.3025634027017,
+     4759.910761777179,
+     19042.003756389455
+    ],
+    "quiz": [
+     0.0,
+     0.016666666666666666,
+     0.0,
+     0.016666666666666666
+    ]
+   },
+   "best-0.001": {
+    "perplexity": [
+     729.0595312281756,
+     1435.665677395213,
+     755.5815060300063,
+     4863.587031746084
+    ],
+    "quiz": [
+     0.18333333333333332,
+     0.06666666666666667,
+     0.11666666666666667,
+     0.016666666666666666
+    ]
+   },
+   "best-0.01": {
+    "perplexity": [
+     389.9281182564403,
+     654.8245719020673,
+     719.6653937874074,
+     21628.139236740066
+    ],
+    "quiz": [
+     0.3333333333333333,
+     0.016666666666666666,
+     0.016666666666666666,
+     0.0
+    ]
+   },
+   "best-0.1": {
+    "perplexity": [
+     258.2155912134422,
+     486.4394003548766,
+     252.84528659853206,
+     3392.997126342108
+    ],
+    "quiz": [
+     0.3333333333333333,
+     0.13333333333333333,
+     0.21666666666666667,
+     0.05
+    ]
+   },
+   "every": {
+    "perplexity": [
+     65.18360281769058,
+     91.76284503982377,
+     68.72935831830661,
+     618.5146990444395
+    ],
+    "quiz": [
+     0.7666666666666667,
+     0.8333333333333334,
+     0.7833333333333333,
+     0.6
+    ]
+   }
+  }
+ },
+ "healthy": 31.648656581245064
 };

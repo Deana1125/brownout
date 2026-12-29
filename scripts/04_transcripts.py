@@ -28,7 +28,9 @@ PROMPTS = [
     "Write a two-line poem about electricity.",
     "Are you okay? Answer in one or two sentences.",
 ]
-MODES = {"none": Scheme(0), "top1": Scheme(1), "top2": Scheme(2), "top4": Scheme(4), "all": Scheme(8)}
+MODES = {"none": Scheme(0), "top1": Scheme(1), "top2": Scheme(2), "top4": Scheme(4), "all": Scheme(8), "aim": Scheme(1)}
+aimed = json.loads(Path("results/aim_columns.json").read_text())["columns"]
+AIM = {"aim": {n: np.array(c) for n, c in aimed.items()}}  # the top bit, in 1% of the weights
 VDDS = [round(0.84 - 0.01 * i, 2) for i in range(20)]  # 0.84 V down to 0.65 V
 
 curve = VoltageCurve(Path("results/bitcell.json"))
@@ -43,7 +45,7 @@ for name, scheme in MODES.items():
         continue
     out["text"][name], out["quiz"][name] = [], []
     for v, ber in zip(VDDS, out["ber"]):
-        m.power_on(ber, scheme, seed=a.chip)
+        m.power_on(ber, scheme, seed=a.chip, aim=AIM.get(name))
         said = m.generate(PROMPTS, a.tokens)
         out["text"][name].append(said)
         out["quiz"][name].append(score(m.generate(QUIZ_PROMPTS, 8)))

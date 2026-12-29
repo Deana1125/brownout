@@ -113,6 +113,13 @@ ul{padding-left:20px;margin:0;max-width:64ch}li{margin-bottom:8px}
   <p id="p-cost"></p>
   <div class="scroll"><table><thead><tr><th rowspan="2">Error correction covers</th><th rowspan="2">Extra memory</th><th colspan="2">Until the quiz drops below 75%</th><th colspan="2">Until perplexity rises 25%</th></tr><tr><th>Lowest voltage</th><th>Read energy</th><th>Lowest voltage</th><th>Read energy</th></tr></thead><tbody id="cost"></tbody></table></div>
   <p id="n-cost" style="color:var(--soft);margin-top:14px"></p>
+  <h2 id="h-aim" style="margin-top:56px"></h2>
+  <p id="p-aim"></p>
+  <fieldset><legend>Memory voltage</legend><div class="seg" id="av"></div></fieldset>
+  <svg id="aim" height="346" role="img" style="margin-top:18px" aria-label="Perplexity of four simulated chips for each amount of protection"></svg>
+  <p style="color:var(--soft);margin:0 0 4px;font-size:15px">Perplexity on a log scale, so lower is better. The dashed line is the healthy model.</p>
+  <div id="atip" aria-live="polite" style="min-height:26px;color:var(--soft);margin-top:6px"></div>
+  <p id="n-aim" style="margin-top:14px"></p>
 </div></section>
 
 <section class="band yel"><div class="in two">
@@ -139,8 +146,8 @@ ul{padding-left:20px;margin:0;max-width:64ch}li{margin-bottom:8px}
 <script>
 {
 const D=window.BROWNOUT,$=i=>document.getElementById(i),T=D.transcripts;
-const MODES=[["none","Nothing"],["top1","1 bit in 8"],["top2","2 bits in 8"],["top4","4 bits in 8"],["all","Every bit"]];
-const COL={none:"#d3220c",top1:"#1d5fd1",top2:"#00937a",top4:"#b0287f",all:"#1a1405"};
+const MODES=[["none","Nothing"],["aim","1 bit in 8, for 1% of weights"],["top1","1 bit in 8"],["top2","2 bits in 8"],["top4","4 bits in 8"],["all","Every bit"]];
+const COL={none:"#d3220c",aim:"#7a5cc9",top1:"#1d5fd1",top2:"#00937a",top4:"#b0287f",all:"#1a1405"};
 let mode="none",qi=0;
 const mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t)),rgb=c=>`rgb(${c})`;
 const pct=x=>Math.round(x*100)+"%";
@@ -201,6 +208,22 @@ function chart(){
     $("tip").textContent=vs[j].toFixed(2)+" V: "+MODES.map(([k,t])=>t.toLowerCase()+" "+(D.curves[k][j]==null?"not run":pct(D.curves[k][j]))).join(", ")};
 }
 const ro=new ResizeObserver(chart);ro.observe(svg);
+
+const PLANS=[["none","Nothing"],["random-0.1","10% of weights, picked at random"],["best-0.001","0.1%, the worst columns"],["best-0.01","1%, the worst columns"],["best-0.1","10%, the worst columns"],["every","Every weight"]];
+const AV=Object.keys(D.aim).sort((a,b)=>b-a);let av=AV.includes("0.71")?"0.71":AV[0];
+const gm=a=>Math.exp(a.reduce((s,x)=>s+Math.log(x),0)/a.length),near=x=>x>=1000?big(x):x>=100?Math.round(x/10)*10+"":Math.round(x)+"";
+function aimChart(){
+  const svg=$("aim"),W=svg.clientWidth,narrow=W<620,L=narrow?6:270,R=narrow?52:64,row=52,top=10,lo=Math.log(28),hi=Math.log(7000);
+  const X=p=>L+(Math.log(Math.min(p,7000))-lo)/(hi-lo)*(W-L-R),yb=top+row*PLANS.length;let h="";
+  for(const t of[30,100,300,1000,3000])h+=`<line x1="${X(t)}" x2="${X(t)}" y1="${top}" y2="${yb}" stroke="#e3ddca"/><text x="${X(t)}" y="${yb+20}" text-anchor="middle" fill="#625a45">${t.toLocaleString("en-US")}</text>`;
+  h+=`<line x1="${X(D.healthy)}" x2="${X(D.healthy)}" y1="${top}" y2="${yb}" stroke="#1a1405" stroke-dasharray="4 4"/>`;
+  PLANS.forEach(([k,t],i)=>{const p=D.aim[av][k].perplexity,y=top+row*i+row/2+(narrow?10:0),c=k.startsWith("best")?COL.aim:k=="none"?COL.none:k=="every"?COL.top1:"#625a45",g=gm(p);
+    h+=`<text x="${narrow?L:L-16}" y="${narrow?y-16:y+5}" text-anchor="${narrow?"start":"end"}" fill="#1a1405" stroke="#fff" stroke-width="5" paint-order="stroke">${t}</text>`+p.map(q=>`<circle cx="${X(q)}" cy="${y}" r="6" fill="${c}" fill-opacity=".45"/>`).join("")+`<line x1="${X(g)}" x2="${X(g)}" y1="${y-12}" y2="${y+12}" stroke="${c}" stroke-width="4"/><text x="${X(Math.max(...p))+14}" y="${y+5}" fill="#1a1405" font-weight="700">${near(g)}</text>`});
+  svg.innerHTML=h;
+  const q=k=>D.aim[av][k].quiz.reduce((s,x)=>s+x,0)/D.aim[av][k].quiz.length;
+  $("atip").textContent=`Quiz at ${av} V: ${pct(q("none"))} with nothing, ${pct(q("best-0.01"))} with 1% of weights protected, ${pct(q("every"))} with every weight.`;
+}
+{const draw=()=>{$("av").replaceChildren(...AV.map(v=>{const b=document.createElement("button");b.type="button";b.textContent=v+" V";b.setAttribute("aria-pressed",v===av);b.onclick=()=>{av=v;draw();$("av").children[AV.indexOf(v)].focus()};return b}));aimChart()};draw();new ResizeObserver(aimChart).observe($("aim"))}
 
 let bits=[0,0,0,1,0,1,0,0];
 function byte(){

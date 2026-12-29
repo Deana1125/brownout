@@ -38,9 +38,23 @@ It still scores 83% on the quiz, where the answers are one or two words, but per
 
 **That also explains `<unused1120>`.** On the chip above at 0.68 V, one flip in another loud column, 412, adds about 26 to that token's score. Repairing just that bit took the token from 282 of 944 generated tokens to none. The answers were still nonsense. The same flip in the undamaged model did nothing, because column 412 is about nine times quieter there, so it takes both the flip and the damage elsewhere.
 
+**156 KB of error correction took one chip from 0% to 73%.** That is the chip above at 0.70 V, with the top bit protected in only 1% of its billion weights. Every column of every weight matrix is ranked by how much a flipped top bit there should hurt, using text that the test never sees, and only the worst ones get error correction on their top bit. Perplexity, as the geometric mean of four simulated chips (31.6 undamaged):
+
+| Top bit protected in | 0.77 V | 0.74 V | 0.71 V | 0.69 V |
+|---|---|---|---|---|
+| No weights | 48 | 71 | 309 | 7,719 |
+| 10% of weights, picked at random | not run | 69 | 241 | 5,619 |
+| 0.1%, the worst columns | not run | 47 | 132 | 1,400 |
+| **1%, the worst columns** | **33** | **41** | **98** | **1,412** |
+| 10%, the worst columns | not run | 40 | 86 | 573 |
+| Every weight | 32 | 34 | 46 | 126 |
+
+At 0.77 V, 1% of the weights is enough to get nearly all of the benefit. It is not a replacement for covering every weight. At 0.71 V the quiz averages 73% with 1% covered and 85% with all of them, and at 0.69 V only full coverage still works, because by then the ordinary weights are failing in large numbers too. The ranking picked embedding columns 835 and 412 by itself, the two that caused trouble above.
+
 | Error correction covers | Extra memory | Quiz stays above 75% down to | Read energy | Perplexity stays within 25% down to | Read energy |
 |---|---|---|---|---|---|
 | Nothing | 0.0% | 0.74 V | +2% | above 0.81 V | at least +22% |
+| 1 bit in 8, for 1% of weights | 0.02% | 0.73 V | −1% | 0.76 V | +5% |
 | 1 bit in 8 | 1.6% | 0.71 V | −6% | 0.73 V | same |
 | 2 bits in 8 | 3.1% | 0.69 V | −9% | 0.73 V | same |
 | 4 bits in 8 | 6.2% | 0.68 V | −9% | 0.69 V | −7% |
@@ -63,7 +77,7 @@ Gemma 3 1B ─ int8 weights ─► faulty SRAM ─► SECDED on the top k bits �
 1. **The cell.** ngspice sweeps half of a six-transistor SRAM cell, with random threshold mismatch on every transistor, using SkyWater's open 130 nm models. A cell fails when its noise margin during a read goes below zero. ([`bitcell.py`](src/brownout/bitcell.py))
 2. **The chip.** Each of the 8 billion simulated cells fails with that probability. A failed cell stays failed, and lowering the voltage only adds failures. One random seed is one chip. ([`faults.py`](src/brownout/faults.py))
 3. **The model.** Every weight matrix, embeddings included, is stored as int8 and read back through those cells before the model runs. ([`lm.py`](src/brownout/lm.py))
-4. **The fix.** A Hsiao (72,64) code covers only the top *k* bits of each weight, so one codeword stretches across 64/*k* weights. It repairs one error per codeword. When it sees two, it zeroes those weights, because a missing weight does less harm than a wildly wrong one.
+4. **The fix.** A Hsiao (72,64) code covers only the top *k* bits of each weight, so one codeword stretches across 64/*k* weights. It repairs one error per codeword. When it sees two, it zeroes those weights, because a missing weight does less harm than a wildly wrong one. Protection can also cover only chosen columns. ([`aim.py`](src/brownout/aim.py))
 5. **The hardware.** [`weight_guard.sv`](rtl/weight_guard.sv) is the read path in SystemVerilog. The decoder is checked on every single and double error, and the whole path must match the Python model exactly on 2,000 lines with up to four errors per codeword. Synthesized to SKY130 cells, protecting two bits takes 43% of the decoder logic needed for all eight, and protecting four takes 61%.
 
 ## Run it
@@ -87,6 +101,11 @@ python scripts/03_synth.py --hd path/to/sky130_fd_sc_hd
 for part in map worst token; do
   python scripts/08_loud_channels.py --model data/gemma --tokenizer data/tokenizer_gemma3.model --scifact data/corpus.jsonl --part $part
 done
+python scripts/09_aim.py rank --model data/gemma --tokenizer data/tokenizer_gemma3.model --scifact data/corpus.jsonl
+python scripts/09_aim.py sweep --model data/gemma --tokenizer data/tokenizer_gemma3.model --scifact data/corpus.jsonl \
+  --plans random-0.1 best-0.001 best-0.01 best-0.1 --bers 3e-4 1e-3 2e-3
+python scripts/09_aim.py sweep --model data/gemma --tokenizer data/tokenizer_gemma3.model --scifact data/corpus.jsonl \
+  --plans best-0.01 --bers 1e-5 1e-4 3e-3
 python scripts/04_transcripts.py --model data/gemma --tokenizer data/tokenizer_gemma3.model
 python scripts/05_site.py
 ```
@@ -101,6 +120,7 @@ It runs on a CPU with 16 GB of memory. The voltage sweep used bfloat16. On CPUs 
 - **Only read stability is modelled.** Slow reads, failed writes, aging and assist circuits are left out. Real designs meet some of these first.
 - **Energy is a scaling estimate**, voltage squared times bits read. It leaves out the decoder, leakage and everything outside the array.
 - **The quiz is a sanity check**: 60 easy questions, one small model, four simulated chips.
+- **The column ranking is an estimate.** Inside the layers it uses squared gradients, which are rough for a jump as big as a top-bit flip. A better ranking might need fewer columns. The random control is a single draw.
 - **The bit map covers most of the embedding table, not the whole model.** Tokens that appear in the test text are left out, and so are the other weight matrices. Other text would give somewhat different counts.
 
 Tolerating bit errors in neural networks is a studied idea. [Stutz et al.](https://arxiv.org/abs/2006.13977) is a good place to start. This repository adds a path you can rerun with open tools, from transistor models all the way to what the language model says.

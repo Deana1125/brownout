@@ -45,11 +45,16 @@ class SramModel:
             self.store.append((name, p, torch.round(w / scale).to(torch.int8).numpy(), scale))
         self.weights = sum(q.size for _, _, q, _ in self.store)
 
-    def power_on(self, p: float, scheme: Scheme = Scheme(), seed: int = 0) -> None:
-        """Load the weights through SRAM whose cells fail with probability p."""
+    def power_on(self, p: float, scheme: Scheme = Scheme(), seed: int = 0, aim: dict[str, np.ndarray | None] | None = None) -> None:
+        """Load the weights through SRAM whose cells fail with probability p.
+
+        aim limits the protection: it maps a matrix name to the columns to
+        protect, or to None for the whole matrix. Matrices left out are bare.
+        """
         def load(job: tuple) -> None:
-            i, (_, param, q, scale) = job
-            seen = read_back(q, p, scheme, np.random.default_rng([seed, i]))
+            i, (name, param, q, scale) = job
+            here, columns = (scheme, None) if aim is None else (scheme, aim[name]) if name in aim else (Scheme(0, scheme.sign_mag), None)
+            seen = read_back(q, p, here, np.random.default_rng([seed, i]), columns)
             param.data.copy_(torch.from_numpy(seen).to(param.dtype).mul_(scale.to(param.dtype)))
 
         with ThreadPoolExecutor(3) as ex:
