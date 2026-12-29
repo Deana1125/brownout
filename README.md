@@ -28,7 +28,15 @@ The usual fix is error correction on everything. But does a language model actua
 
 **Protecting half the bits did as well as protecting all of them.** Across four simulated chips, error correction on the top 4 bits of each weight kept the model working down to the same voltage as error correction on all 8, with half the extra memory. For the quiz alone, one or two bits got most of the way.
 
-**One bit out of 8 billion can nearly double the model's error.** On one chip at the gentlest setting tested, 80,168 weights were damaged, and halving that set again and again traced almost the whole effect to a single flip. It turned one embedding value from -50 to 78, for a token named `<unused3707>` that the model should never say. Perplexity went from 31.6 to 59.4. The same kind of flip in 48 other places changed almost nothing, so which bits are dangerous is far from obvious. It may also explain why the broken model keeps printing `<unused1120>`, but that is a guess and still needs a test.
+**One flipped bit can stop the model from finishing a sentence.** Take the undamaged model and flip only the top bit of one embedding value, from -4 to 124, for the token "и" (Russian for "and"):
+
+> **What is the capital of France?** The и capital of и France и is и и и и и и и и и и и и и и и…
+
+It still scores 83% on the quiz, where the answers are one or two words, but perplexity goes up 3.7 million times. [Yu et al.](https://arxiv.org/abs/2411.07191) found that removing a single weight can break a language model. This is the memory-fault version.
+
+**Very few bits are that dangerous, and nearly all of them meet the same signal.** Of 2.4 billion bits checked in the embedding table, 7,832 can raise perplexity by 25% or more on their own. That is about one in 300,000. (The first one turned up by accident in the voltage sweep, where it nearly doubled perplexity.) 96% of them are in column 835 of 1,152. Gemma scores the next token by multiplying its hidden state with each row of this table, and a few columns of that state are [always very large](https://arxiv.org/abs/2402.17762). A top-bit flip that meets one of them adds a big number to one token's score almost everywhere. The map is predicted from a single run of the undamaged model, and 12 real flips, from the worst to the mildest, matched it to within 0.01%.
+
+**That also explains `<unused1120>`.** On the chip above at 0.68 V, one flip in another loud column, 412, adds about 26 to that token's score. Repairing just that bit took the token from 282 of 944 generated tokens to none. The answers were still nonsense. The same flip in the undamaged model did nothing, because column 412 is about nine times quieter there, so it takes both the flip and the damage elsewhere.
 
 | Error correction covers | Extra memory | Quiz stays above 75% down to | Read energy | Perplexity stays within 25% down to | Read energy |
 |---|---|---|---|---|---|
@@ -76,11 +84,14 @@ python scripts/01_bitcell.py --pdk path/to/sky130_fd_pr
 python scripts/00_convert_gemma.py path/to/gemma3-1b-it data/gemma
 python scripts/02_sweep.py --model data/gemma --tokenizer data/tokenizer_gemma3.model --scifact data/corpus.jsonl --chips 4
 python scripts/03_synth.py --hd path/to/sky130_fd_sc_hd
+for part in map worst token; do
+  python scripts/08_loud_channels.py --model data/gemma --tokenizer data/tokenizer_gemma3.model --scifact data/corpus.jsonl --part $part
+done
 python scripts/04_transcripts.py --model data/gemma --tokenizer data/tokenizer_gemma3.model
 python scripts/05_site.py
 ```
 
-It runs on a CPU with 16 GB of memory.
+It runs on a CPU with 16 GB of memory. The voltage sweep used bfloat16. On CPUs without fast bfloat16 the model runs in float32, which gave the undamaged model the same quiz score and a perplexity of 31.60 instead of 31.65. The single-bit results and the "4 bits in 8" answers in the demo come from float32 runs.
 
 ## What this does not show
 
@@ -90,6 +101,7 @@ It runs on a CPU with 16 GB of memory.
 - **Only read stability is modelled.** Slow reads, failed writes, aging and assist circuits are left out. Real designs meet some of these first.
 - **Energy is a scaling estimate**, voltage squared times bits read. It leaves out the decoder, leakage and everything outside the array.
 - **The quiz is a sanity check**: 60 easy questions, one small model, four simulated chips.
+- **The bit map covers most of the embedding table, not the whole model.** Tokens that appear in the test text are left out, and so are the other weight matrices. Other text would give somewhat different counts.
 
 Tolerating bit errors in neural networks is a studied idea. [Stutz et al.](https://arxiv.org/abs/2006.13977) is a good place to start. This repository adds a path you can rerun with open tools, from transistor models all the way to what the language model says.
 

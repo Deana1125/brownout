@@ -52,6 +52,10 @@ svg{display:block;width:100%;overflow:visible;font:500 14px "Familjen Grotesk",s
 #val{font-size:clamp(20px,2.4vw,28px);font-variant-numeric:tabular-nums;min-height:2.9em}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-weight:500}
+.dark{background:#1c0f05;color:#ffe9b0;--soft:#cfa968;--ink:#ffe9b0;--ground:#1c0f05;--line:#ffe9b030;--hot:#ff6a3d}
+.dark .say{font:400 clamp(22px,2.6vw,34px)/1.36 Newsreader,Georgia,serif;min-height:4.2em;max-width:none;margin:22px 0 0;overflow-wrap:anywhere}
+.dark .say b{color:var(--hot);font-weight:500}
+.dark .two p:last-child{margin-bottom:0}
 .scroll{overflow-x:auto}.scroll table{min-width:640px}
 ul{padding-left:20px;margin:0;max-width:64ch}li{margin-bottom:8px}
 @media(max-width:860px){#room .in,.two{grid-template-columns:minmax(0,1fr)}#say{min-height:330px}#room{align-items:start}table{font-size:14px}}
@@ -92,6 +96,18 @@ ul{padding-left:20px;margin:0;max-width:64ch}li{margin-bottom:8px}
   <div id="facts"></div>
 </div></section>
 
+<section class="band dark"><div class="in">
+  <h2>Flip one bit in 8 billion and it can&rsquo;t stop saying &ldquo;и&rdquo;</h2>
+  <p>That is Russian for &ldquo;and&rdquo;. No voltage involved this time: the model is healthy except for one bit, in one of the 1,152 numbers it keeps for that word.</p>
+  <div class="seg" id="flip"></div>
+  <div class="seg qs" id="fq"></div>
+  <p class="say" id="fa" aria-live="polite"></p>
+  <div class="two" style="margin-top:30px">
+    <div><p>To pick its next word, the model multiplies 1,152 internal signals by the numbers stored for each word and adds them up. A few of those signals are far louder than the rest. Flip the top bit of a number that meets a loud one, and that word gets a huge score almost everywhere. It still gets 83% on the quiz, because those answers are only a word or two long.</p></div>
+    <div><p id="p-loud"></p><p id="p-ghost"></p></div>
+  </div>
+</div></section>
+
 <section class="band lit"><div class="in">
   <h2>Do you need to protect every bit?</h2>
   <p id="p-cost"></p>
@@ -123,8 +139,8 @@ ul{padding-left:20px;margin:0;max-width:64ch}li{margin-bottom:8px}
 <script>
 {
 const D=window.BROWNOUT,$=i=>document.getElementById(i),T=D.transcripts;
-const MODES=[["none","Nothing"],["top1","1 bit in 8"],["top2","2 bits in 8"],["all","Every bit"]];
-const COL={none:"#d3220c",top1:"#1d5fd1",top2:"#00937a",all:"#1a1405"};
+const MODES=[["none","Nothing"],["top1","1 bit in 8"],["top2","2 bits in 8"],["top4","4 bits in 8"],["all","Every bit"]];
+const COL={none:"#d3220c",top1:"#1d5fd1",top2:"#00937a",top4:"#b0287f",all:"#1a1405"};
 let mode="none",qi=0;
 const mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t)),rgb=c=>`rgb(${c})`;
 const pct=x=>Math.round(x*100)+"%";
@@ -146,7 +162,7 @@ function show(){
 }
 const seg=(id,items,get,set)=>{$(id).replaceChildren(...items.map(([k,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{set(k);seg(id,items,get,set);show()};b.setAttribute("aria-pressed",get()===k);return b}))};
 $("v").max=T.vdd.length-1;$("v").value=T.vdd.indexOf(D.start);$("v").oninput=show;
-seg("modes",MODES,()=>mode,k=>mode=k);
+seg("modes",MODES.filter(([k])=>T.text[k]),()=>mode,k=>mode=k);
 seg("qs",T.prompts.map((_,i)=>[i,["Sky","Poem","Are you okay?"][i]]),()=>qi,k=>qi=k);
 show();
 
@@ -154,6 +170,19 @@ for(const k in D.copy)$(k).textContent=D.copy[k];
 $("facts").innerHTML=D.facts.map(f=>`<p><span class="big">${f[0]}</span>${f[1]}</p>`).join("");
 $("cost").innerHTML=D.cost.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
 $("key").innerHTML=MODES.map(([k,t])=>`<span><i style="background:${COL[k]}"></i>${t}</span>`).join("");
+
+const B=D.one_bit;let flipped=true,fi=0;
+function word(){
+  const x=B.answers[fi],parts=(flipped?x.one_bit:x.undamaged).split("и");
+  $("fa").replaceChildren(...parts.flatMap((t,i)=>{if(!i)return[t];const b=document.createElement("b");b.textContent="и";return[b,t]}));
+}
+const pick=(id,items,get,set)=>{$(id).replaceChildren(...items.map(([k,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",get()===k);b.onclick=()=>{set(k);pick(id,items,get,set);word()};return b}))};
+pick("flip",[[false,"Healthy"],[true,"One bit flipped"]],()=>flipped,k=>flipped=k);
+pick("fq",[[0,"Sky"],[1,"Capital of France"],[2,"Are you okay?"]],()=>fi,k=>fi=k);
+word();
+const n=x=>x.toLocaleString("en-US");
+$("p-loud").textContent=`Out of ${(B.bits/1e9).toFixed(1)} billion bits checked in the word table, only ${n(B.dangerous)} can raise the model's perplexity by a quarter on their own, and ${pct(B.in_one_channel)} of those meet the same signal, number 835.`;
+$("p-ghost").textContent=`It also explains the <unused1120> you may have seen at 0.68 V. The damaged model said it ${n(B.said)} times in ${n(B.of)} tokens. With one bit repaired: ${B.said_repaired} times. The rest was still nonsense, just different nonsense.`;
 
 const svg=$("chart");
 function chart(){

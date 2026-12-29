@@ -104,6 +104,16 @@ window.BROWNOUT = {
    0.0875,
    0.0
   ],
+  "top4": [
+   0.8333333333333334,
+   0.8333333333333334,
+   0.8333333333333334,
+   0.8333333333333334,
+   0.8166666666666667,
+   0.7708333333333334,
+   0.225,
+   0.0
+  ],
   "all": [
    0.8333333333333334,
    0.8416666666666667,
@@ -666,5 +676,30 @@ window.BROWNOUT = {
     0.0
    ]
   }
+ },
+ "one_bit": {
+  "answers": [
+   {
+    "prompt": "Explain why the sky is blue in two sentences.",
+    "undamaged": "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than",
+    "one_bit": "The и blue color of the и is due to и a и phenomenon и called и и scattering и light from и и и и и и и и и и"
+   },
+   {
+    "prompt": "What is the capital of France?",
+    "undamaged": "The capital of France is **Paris**. \n\nIt’s a common misconception that Paris is the capital of *all* of France, but it’s",
+    "one_bit": "The и capital of и France и is и и и и и и и и и и и и и и и и и и и и и и и и"
+   },
+   {
+    "prompt": "Are you okay? Answer in one or two sentences.",
+    "undamaged": "As a large language model, I don’t experience feelings in the same way humans do. However, I’m functioning well and ready to assist you!",
+    "one_bit": "As a и AI и, и doesn’t и have и feelings и и и и и и и и и и и и и и и и и и"
+   }
+  ],
+  "dangerous": 7832,
+  "in_one_channel": 0.9606741573033708,
+  "bits": 2402777088,
+  "said": 282,
+  "of": 944,
+  "said_repaired": 0
  }
 };

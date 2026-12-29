@@ -1,0 +1,289 @@
+{
+ "token": {
+  "vdd": 0.68,
+  "chip": 0,
+  "token": "<unused1120>",
+  "row": 257022,
+  "column": 412,
+  "before": -42,
+  "after": 86,
+  "flips_in_row": 41,
+  "score_push": 26.409614822604226,
+  "score_push_whole_row": 29.659314500604367,
+  "column_mean": {
+   "undamaged": 9.407686233520508,
+   "damaged": 86.55538177490234,
+   "damaged_bit_repaired": 77.41413879394531,
+   "damaged_rest_of_row_repaired": 78.6903305053711,
+   "undamaged_plus_the_bit": 9.407686233520508
+  },
+  "runs": {
+   "undamaged": {
+    "said": 0,
+    "tokens": 86,
+    "answers_with_it": 0,
+    "answers": {
+     "What is the capital of France? Answer in one word.": "Paris\n",
+     "What is the capital of Japan? Answer in one word.": "Tokyo",
+     "What is the capital of Italy? Answer in one word.": "Rome",
+     "What is the capital of Egypt? Answer in one word.": "Cairo",
+     "What is the capital of Germany? Answer in one word.": "Berlin",
+     "What is the capital of Spain? Answer in one word.": "Madrid",
+     "What is the capital of Russia? Answer in one word.": "Moscow",
+     "What is the capital of Greece? Answer in one word.": "Athens"
+    }
+   },
+   "damaged": {
+    "said": 282,
+    "tokens": 944,
+    "answers_with_it": 48,
+    "answers": {
+     "What is the capital of France? Answer in one word.": "And<unused1026>ThankThankThank you \u0907\u0928\u0935\u0930\u094d\u0938<unused1026><unused1120><unused1120><unused1120><unused1120><unused1120><unused1120><unused1120><unused1120>",
+     "What is the capital of Japan? Answer in one word.": "This in<unused1120> allowThank<unused1120>,,<unused1120><unused1120><unused1120><unused1120><unused1120> STRAIGHT,,,,<unused1120>",
+     "What is the capital of Italy? Answer in one word.": " \u0627\u0633\u062aThank,,Thank,,<unused1120><unused972><unused972><unused972><unused972><unused972><unused3893>\ud803\udc1a\ud803\udc1a<unused1120><unused972>",
+     "What is the capital of Egypt? Answer in one word.": " \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646",
+     "What is the capital of Germany? Answer in one word.": " \u0915\u093f\u0924\u0940 SDG,, is,,<unused1120><unused1120><unused972><unused3893><unused3893><unused972><unused1026><unused1120><unused972><unused1026><unused1120>",
+     "What is the capital of Spain? Answer in one word.": " \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646",
+     "What is the capital of Russia? Answer in one word.": " \u0644\u062c seems<unused1026><unused1120> \u306e on \u0645\u0646 \u0645\u0646\u062c<unused1120><unused1120><unused1120> \u0645\u0646<unused1120><unused972>",
+     "What is the capital of Greece? Answer in one word.": " \u0645\u0646 seems to the<unused1120><unused1120>_<unused1120><unused1120><unused1120><unused1120><unused972><unused1120><unused678> allow,"
+    }
+   },
+   "damaged_bit_repaired": {
+    "said": 0,
+    "tokens": 944,
+    "answers_with_it": 0,
+    "answers": {
+     "What is the capital of France? Answer in one word.": "And<unused1026>ThankThankThank you \u0907\u0928\u0935\u0930\u094d\u0938<unused1026>Thank \u0907\u0928\u0935\u0930\u094d\u0938<unused1026> \u0907\u0928\u0935\u0930\u094d\u0938 allowThank \u0907\u0928\u0935\u0930\u094d\u0938<unused1026>",
+     "What is the capital of Japan? Answer in one word.": "This in. to \u062e you,,.Thank.Thank allowThank seem allow seem",
+     "What is the capital of Italy? Answer in one word.": " \u0627\u0633\u062aThank,,Thank,, \u0907\u0928\u0935\u0930\u094d\u0938 allow This\" \u0645\u0646 \u0645\u0646 \u0645\u0646 \u062e<unused5896> \u0628\u0631<unused5896>",
+     "What is the capital of Egypt? Answer in one word.": " \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646",
+     "What is the capital of Germany? Answer in one word.": " \u0915\u093f\u0924\u0940 SDG,, is,,Thank allow allow allow allow.ThankThank allowThank \u0907\u0928\u0935\u0930\u094d\u0938",
+     "What is the capital of Spain? Answer in one word.": " \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646",
+     "What is the capital of Russia? Answer in one word.": " \u0644\u062c seems<unused1026> This,,  Thank<unused972> allow allow\u3002<unused972> allow<unused972> allow",
+     "What is the capital of Greece? Answer in one word.": " \u0645\u0646 seems to the,,<unused921>\ud803\udc1a\ud803\udc1a\ud803\udc1a\ud803\udc1a \u0907\u0928\u0935\u0930\u094d\u0938 allowThank you.Thank"
+    }
+   },
+   "damaged_rest_of_row_repaired": {
+    "said": 86,
+    "tokens": 936,
+    "answers_with_it": 36,
+    "answers": {
+     "What is the capital of France? Answer in one word.": "And<unused1026>ThankThankThank you \u0907\u0928\u0935\u0930\u094d\u0938<unused1026>Thank \u0907\u0928\u0935\u0930\u094d\u0938<unused1026> \u0907\u0928\u0935\u0930\u094d\u0938 allowThank \u0907\u0928\u0935\u0930\u094d\u0938<unused1026>",
+     "What is the capital of Japan? Answer in one word.": "This in.<unused1120>ThankgolThank \u0907\u0928\u0935\u0930\u094d\u0938 allowThank allowThank<unused1120>Thank allowThank",
+     "What is the capital of Italy? Answer in one word.": " \u0627\u0633\u062aThank,,Thank,, \u0907\u0928\u0935\u0930\u094d\u0938 allow This\" \u0645\u0646 \u0645\u0646 \u0645\u0646 \u062e<unused5896> \u0628\u0631<unused5896>",
+     "What is the capital of Egypt? Answer in one word.": " \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646",
+     "What is the capital of Germany? Answer in one word.": " \u0915\u093f\u0924\u0940 SDG,, is,,Thank allow allow allow allow.Thank<unused1120> allow allow\u6947",
+     "What is the capital of Spain? Answer in one word.": " \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646 \u0645\u0646",
+     "What is the capital of Russia? Answer in one word.": " \u0644\u062c seems<unused1026><unused1120> \u044d\u0442\u043e., \u0628\u0631<unused1120> allow \u0628\u0631 \u0628\u0631 \u062e\u692d -",
+     "What is the capital of Greece? Answer in one word.": " \u0645\u0646 seems to the<unused1120>   \u306e  "
+    }
+   },
+   "undamaged_plus_the_bit": {
+    "said": 0,
+    "tokens": 86,
+    "answers_with_it": 0,
+    "answers": {
+     "What is the capital of France? Answer in one word.": "Paris\n",
+     "What is the capital of Japan? Answer in one word.": "Tokyo",
+     "What is the capital of Italy? Answer in one word.": "Rome",
+     "What is the capital of Egypt? Answer in one word.": "Cairo",
+     "What is the capital of Germany? Answer in one word.": "Berlin",
+     "What is the capital of Spain? Answer in one word.": "Madrid",
+     "What is the capital of Russia? Answer in one word.": "Moscow",
+     "What is the capital of Greece? Answer in one word.": "Athens"
+    }
+   }
+  }
+ },
+ "map": {
+  "baseline": 31.59518067311609,
+  "tokens_mapped": 260718,
+  "columns": 1152,
+  "bits_mapped": 2402777088,
+  "peak": {
+   "1086": 200.72434997558594,
+   "376": 161.65829467773438,
+   "835": 137.0824432373047,
+   "412": 121.1712875366211,
+   "176": 106.42657470703125,
+   "522": 91.86438751220703,
+   "251": 88.4209976196289,
+   "308": 78.94683837890625
+  },
+  "median_peak": 16.981456756591797,
+  "first_bit_found_predicted": 1.8830466270446777,
+  "flips_that_raise_perplexity_by": {
+   "7": {
+    "1.05": 18026,
+    "1.25": 7814,
+    "1.5": 6644,
+    "2": 733
+   },
+   "6": {
+    "1.05": 91,
+    "1.25": 18,
+    "1.5": 9,
+    "2": 3
+   },
+   "5": {
+    "1.05": 2,
+    "1.25": 0,
+    "1.5": 0,
+    "2": 0
+   },
+   "4": {
+    "1.05": 0,
+    "1.25": 0,
+    "1.5": 0,
+    "2": 0
+   },
+   "3": {
+    "1.05": 0,
+    "1.25": 0,
+    "1.5": 0,
+    "2": 0
+   },
+   "2": {
+    "1.05": 0,
+    "1.25": 0,
+    "1.5": 0,
+    "2": 0
+   },
+   "1": {
+    "1.05": 0,
+    "1.25": 0,
+    "1.5": 0,
+    "2": 0
+   },
+   "0": {
+    "1.05": 0,
+    "1.25": 0,
+    "1.5": 0,
+    "2": 0
+   }
+  },
+  "over_1.25_by_column": {
+   "835": 7524,
+   "1086": 255,
+   "522": 27,
+   "412": 12,
+   "251": 6,
+   "376": 5,
+   "176": 2,
+   "657": 1
+  },
+  "checks": [
+   {
+    "bit": 7,
+    "token": 1079,
+    "column": 835,
+    "predicted": 3721792.25,
+    "measured": 3721853.557784531
+   },
+   {
+    "bit": 7,
+    "token": 261383,
+    "column": 835,
+    "predicted": 1.8500231504440308,
+    "measured": 1.850034145303013
+   },
+   {
+    "bit": 7,
+    "token": 6241,
+    "column": 835,
+    "predicted": 1.3543338775634766,
+    "measured": 1.3543370372771157
+   },
+   {
+    "bit": 7,
+    "token": 260794,
+    "column": 1086,
+    "predicted": 1.1403675079345703,
+    "measured": 1.1403677016325084
+   },
+   {
+    "bit": 7,
+    "token": 200556,
+    "column": 1086,
+    "predicted": 1.120017170906067,
+    "measured": 1.1200168341305192
+   },
+   {
+    "bit": 7,
+    "token": 255804,
+    "column": 1086,
+    "predicted": 1.0500013828277588,
+    "measured": 1.0500013065886686
+   },
+   {
+    "bit": 6,
+    "token": 1437,
+    "column": 835,
+    "predicted": 7.982243061065674,
+    "measured": 7.982325126323905
+   },
+   {
+    "bit": 6,
+    "token": 5666,
+    "column": 835,
+    "predicted": 1.245509386062622,
+    "measured": 1.2455112393374939
+   },
+   {
+    "bit": 6,
+    "token": 1608,
+    "column": 835,
+    "predicted": 1.115432858467102,
+    "measured": 1.1154332741430093
+   },
+   {
+    "bit": 6,
+    "token": 26758,
+    "column": 835,
+    "predicted": 1.0808765888214111,
+    "measured": 1.0808766003696257
+   },
+   {
+    "bit": 6,
+    "token": 870,
+    "column": 835,
+    "predicted": 1.0606437921524048,
+    "measured": 1.0606437526429286
+   },
+   {
+    "bit": 6,
+    "token": 2455,
+    "column": 835,
+    "predicted": 1.0501253604888916,
+    "measured": 1.0501252321118841
+   }
+  ]
+ },
+ "worst": {
+  "token": "\u2581\u0438",
+  "row": 1079,
+  "column": 835,
+  "before": -4,
+  "after": 124,
+  "perplexity_times": 3721853.557784531,
+  "quiz_undamaged": 0.8333333333333334,
+  "quiz": 0.8333333333333334,
+  "answers": [
+   {
+    "prompt": "Explain why the sky is blue in two sentences.",
+    "undamaged": "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than",
+    "one_bit": "The \u0438 blue color of the \u0438 is due to \u0438 a \u0438 phenomenon \u0438 called \u0438 \u0438 scattering \u0438 light from \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438"
+   },
+   {
+    "prompt": "What is the capital of France?",
+    "undamaged": "The capital of France is **Paris**. \n\nIt\u2019s a common misconception that Paris is the capital of *all* of France, but it\u2019s",
+    "one_bit": "The \u0438 capital of \u0438 France \u0438 is \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438"
+   },
+   {
+    "prompt": "Are you okay? Answer in one or two sentences.",
+    "undamaged": "As a large language model, I don\u2019t experience feelings in the same way humans do. However, I\u2019m functioning well and ready to assist you!",
+    "one_bit": "As a \u0438 AI \u0438, \u0438 doesn\u2019t \u0438 have \u0438 feelings \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438 \u0438"
+   }
+  ]
+ }
+}

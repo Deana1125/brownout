@@ -7,6 +7,8 @@ import argparse
 import json
 from pathlib import Path
 
+import numpy as np
+
 from brownout.curve import VoltageCurve
 from brownout.faults import Scheme
 from brownout.lm import SramModel
@@ -26,13 +28,19 @@ PROMPTS = [
     "Write a two-line poem about electricity.",
     "Are you okay? Answer in one or two sentences.",
 ]
-MODES = {"none": Scheme(0), "top1": Scheme(1), "top2": Scheme(2), "all": Scheme(8)}
+MODES = {"none": Scheme(0), "top1": Scheme(1), "top2": Scheme(2), "top4": Scheme(4), "all": Scheme(8)}
 VDDS = [round(0.84 - 0.01 * i, 2) for i in range(20)]  # 0.84 V down to 0.65 V
 
 curve = VoltageCurve(Path("results/bitcell.json"))
 m = SramModel(a.model, a.tokenizer)
 out = {"chip": a.chip, "prompts": PROMPTS, "vdd": VDDS, "ber": [float(curve.ber(v)) for v in VDDS], "text": {}, "quiz": {}}
+if a.out.exists():  # keep finished recordings, so a new scheme can be added on its own
+    old = json.loads(a.out.read_text())
+    if all(old[k] == out[k] for k in ("chip", "prompts", "vdd")) and np.allclose(old["ber"], out["ber"], rtol=1e-4, atol=0):
+        out = old
 for name, scheme in MODES.items():
+    if len(out["quiz"].get(name, [])) == len(VDDS):
+        continue
     out["text"][name], out["quiz"][name] = [], []
     for v, ber in zip(VDDS, out["ber"]):
         m.power_on(ber, scheme, seed=a.chip)

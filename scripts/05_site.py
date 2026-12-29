@@ -71,7 +71,7 @@ if __name__ == "__main__":
         print(f"{k:9s} {s['usable']}")
 
     # Chart: mean quiz score over chips, against the voltage each error rate maps to.
-    page_modes = ["none", "top1", "top2", "all"]
+    page_modes = ["none", "top1", "top2", "top4", "all"]
     keep = [b for b in bers if curve.vdd(b) > 0.62]
 
     def mean_quiz(k: str, b: float) -> float | None:
@@ -94,7 +94,14 @@ if __name__ == "__main__":
 
     cost = [[names[k], f"{S[k]['overhead'] * 100:.1f}%", *cells(k, "quiz"), *cells(k, "perplexity")] for k in names]
     print("\n".join("| " + " | ".join(r) + " |" for r in cost))
+    loud = json.loads((R / "loud_channels.json").read_text())
+    channels = list(loud["map"]["over_1.25_by_column"].values())
+    runs = loud["token"]["runs"]
+    one_bit = {"answers": loud["worst"]["answers"], "dangerous": sum(channels), "in_one_channel": channels[0] / sum(channels),
+               "bits": loud["map"]["bits_mapped"], "said": runs["damaged"]["said"], "of": runs["damaged"]["tokens"],
+               "said_repaired": runs["damaged_bit_repaired"]["said"]}
+    print(one_bit | {"answers": None})
     copy = json.loads(Path("site/copy.json").read_text())
     data = {"weights": 999_751_680, "start": copy.pop("start"), "facts": copy.pop("facts"), "copy": copy,
-            "cost": cost, "curves": pages, "transcripts": transcripts}
+            "cost": cost, "curves": pages, "transcripts": transcripts, "one_bit": one_bit}
     Path("site/data.js").write_text("window.BROWNOUT = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")

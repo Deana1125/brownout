@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 S = json.loads(Path("results/summary.json").read_text())
 curve = VoltageCurve(Path("results/bitcell.json"))
 STYLE = {"none": ("No protection", "#d3220c"), "top1": ("1 bit in 8", "#1d5fd1"),
-         "top2": ("2 bits in 8", "#00937a"), "all": ("Every bit", "#1a1405")}
+         "top2": ("2 bits in 8", "#00937a"), "top4": ("4 bits in 8", "#b0287f"), "all": ("Every bit", "#1a1405")}
 
 plt.rcParams.update({"font.size": 12, "font.family": "DejaVu Sans"})
 fig, ax = plt.subplots(figsize=(9, 4.6), dpi=160)

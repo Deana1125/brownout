@@ -15,6 +15,15 @@ from .faults import Scheme, read_back
 EOS = [1, 106]
 
 
+def cpu_dtype() -> torch.dtype:
+    """bfloat16 where the CPU has instructions for it, float32 where it would be emulated.
+
+    The stored int8 weights and their errors are the same either way.
+    """
+    info = Path("/proc/cpuinfo")
+    return torch.bfloat16 if info.exists() and "amx_bf16" in info.read_text() else torch.float32
+
+
 class SramModel:
     """Every weight matrix, embedding table included, lives in int8 SRAM.
 
@@ -26,7 +35,7 @@ class SramModel:
         from transformers import Gemma3ForCausalLM
 
         self.tok = spm.SentencePieceProcessor(str(tokenizer))
-        self.model = Gemma3ForCausalLM.from_pretrained(folder, dtype=torch.bfloat16).eval()
+        self.model = Gemma3ForCausalLM.from_pretrained(folder, dtype=cpu_dtype()).eval()
         self.store = []
         for name, p in self.model.named_parameters():
             if p.ndim != 2:
@@ -41,7 +50,7 @@ class SramModel:
         def load(job: tuple) -> None:
             i, (_, param, q, scale) = job
             seen = read_back(q, p, scheme, np.random.default_rng([seed, i]))
-            param.data.copy_(torch.from_numpy(seen).to(torch.bfloat16).mul_(scale.to(torch.bfloat16)))
+            param.data.copy_(torch.from_numpy(seen).to(param.dtype).mul_(scale.to(param.dtype)))
 
         with ThreadPoolExecutor(3) as ex:
             list(ex.map(load, enumerate(self.store)))
@@ -51,8 +60,10 @@ class SramModel:
 
     @torch.inference_mode()
     def perplexity(self, ids: torch.Tensor) -> float:
-        logits = self.model(ids).logits[:, :-1].float()
-        nll = torch.nn.functional.cross_entropy(logits.flatten(0, 1), ids[:, 1:].flatten())
+        hidden = self.model.model(ids).last_hidden_state[:, :-1]
+        # One row at a time: the full logit tensor would take 8 GB.
+        nll = torch.stack([torch.nn.functional.cross_entropy(self.model.lm_head(h).float(), t)
+                           for h, t in zip(hidden, ids[:, 1:])]).mean()
         return math.exp(min(float(torch.nan_to_num(nll, nan=50.0)), 50.0))
 
     @torch.inference_mode()
