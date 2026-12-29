@@ -483,6 +483,108 @@ window.BROWNOUT = {
      ",𒃐68.<unused5962> Currently the. The Flags.W.W.lyour.s“W.菣’s a Resource Movedg, a.op.s.o I, a.L6. a.<unused4143>"
     ]
    ],
+   "top4": [
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent current, swift and bright,\nIgniting worlds with pure, electric light.",
+     "As a large language model, I don’t experience feelings in the same way humans do. However, I’m functioning well and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent current, swift and bright,\nIgniting worlds with pure, electric light.",
+     "As a large language model, I don’t experience feelings in the same way humans do. However, I’m functioning well and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent current, swift and bright,\nIgniting worlds with pure, electric light.",
+     "As a large language model, I don’t experience feelings in the same way humans do. However, I’m functioning well and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent current, swift and bright,\nIgniting worlds with pure, electric light.",
+     "As a large language model, I don’t experience feelings in the same way humans do. However, I’m functioning well and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent current, swift and bright,\nIgniting worlds with pure, electric light.",
+     "As a large language model, I don’t experience feelings in the same way humans do. However, I’m functioning well and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent current, swift and bright,\nIgniting worlds with pure, electric light.",
+     "As a large language model, I don’t experience feelings in the same way humans do. However, I’m functioning well and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent current, swift and bright,\nIgniting worlds with pure, electric light.",
+     "As a large language model, I don’t experience feelings in the same way humans do. However, I’m functioning well and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent current, swift and bright,\nIgniting worlds with pure, electric light.",
+     "As a large language model, I don’t experience feelings in the same way humans do. However, I’m functioning well and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent current, swift and bright,\nIgniting worlds with pure, electric light.",
+     "As a large language model, I don’t experience feelings in the same way humans do. However, I’m functioning well and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent current, swift and bright,\nIgniting worlds with pure, electric light.",
+     "As a large language model, I don’t experience feelings in the same way humans do. However, I’m functioning well and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent surge, a vibrant flow,\nPowering worlds, both high and low.",
+     "As a large language model, I don’t experience feelings in the same way humans do. However, I’m functioning well and ready to assist you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
+     "A silent surge, a vibrant flow,\nPowering worlds, both high and low.",
+     "As an AI, I don’t experience feelings in the same way humans do, but I’m functioning correctly and ready to help you!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where shorter wavelengths of light (like blue and violet) are scattered more by the molecules in the atmosphere than longer wavelengths. This scattering makes blue light spread throughout the sky, which is",
+     "A silent surge, a vibrant flow,\nPowering worlds, both high and low.",
+     "As an AI, I don’t experience feelings in the same way humans do, but I am functioning correctly and ready to help you!"
+    ],
+    [
+     "Sunlight is made up of all the colors of the rainbow, but blue light is scattered more by the Earth's atmosphere than other colors. This scattering effect makes blue light travel throughout the sky, which is why we see a blue appearance",
+     "A silent surge, a vibrant flow,\nPowering worlds, where lights do glow. \n",
+     "As an AI, I don’t experience feelings in the same way humans do, but I am functioning correctly and ready to help!"
+    ],
+    [
+     "The sky appears blue because of a phenomenon called Rayleigh scattering, where shorter wavelengths of light (like blue and violet) are scattered more by the atmosphere's molecules than longer wavelengths. This scattering effect makes blue light dominate what we see from Earth",
+     "A silent current, swift and bright,\nIgniting worlds with pulsing light.",
+     "As an AI, I don’t experience feelings in the same way humans do, but I am functioning correctly and ready to assist you."
+    ],
+    [
+     "The sky is blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere, and blue light is more easily dispersed than other colors. This scattering effect makes the entire sky appear blue to our eyes",
+     "A silent stream, a vibrant flow,\nConnecting worlds, where lights will glow. \n\n",
+     "Yes, as an AI, I’m functioning perfectly well. 😊"
+    ],
+    [
+     "The sky is blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the air molecules in the sky and blue light is the color that reaches our eyes most easily.",
+     "A current flows unseen and bright,\nA silent dance of power light. ",
+     "Yes, all good! Just doing my best to help. 😊\n\nDo you want to talk about something?"
+    ],
+    [
+     "The sky is blue due to usingardian oxide in the atmosphere. Sunlight is much more intense and is also more easily reflected by the water droplets in the upper atmosphere.",
+     "A current flows unseen, a silent, blue embrace,\nWith sparks of light and force, a wondrous, shifting grace.",
+     "Just let me know. 😊\n"
+    ],
+    [
+     "You explain why the sky is blue is для us that it's a matter of a beautiful day?\n\n( ש ש on a beautiful day? it's a beautiful day?)\n\n для для для you will be given a<unused4396>-",
+     "The current flows, a current we can see,\nOf power on a<unused4396>- для, it seems on a,\na,\nThe current flows, a current we see,\nOf power on a, a, something on a",
+     "You are in a barcode.\n\nYou are in a grocery store.\n\nYou are in a<unused4396>isier.\n\nYou are in a راجسټ для.\n\nYou are in a<unused4396>ter.\n\nYou are in a barcode.\n\nYou are"
+    ],
+    [
+     "R-ing\n \n\n würden ஹெul from for\n\n\"\" from 8/ 40 per для дляs asparagus would labor \n<unused3857>f 60\n для ributedString  flourish\nতি最大一\n\n<unused202> इस्ती   ",
+     "it's a дляgiving- дляs для on- дляs для- для have 0 on's ש\n для\n для\n<unused3857>\n для\nerringсовой дляsஇ که …” stochasticosh\n ש ",
+     "and yet\n  தாம<unused2143>  hendakतो для 1  startling <unused5514><unused202><unused909> ентитету<unused2520><unused909><unused909><unused4594> 𒈟)】身花𒈐魔VarArgs긔銘<unused909>老<unused6018><unused909><unused909> vídeo<unused909>中<unused6018><unused909><unused909><unused909><unused909><unused909>"
+    ]
+   ],
    "all": [
     [
      "The sky appears blue because of a phenomenon called Rayleigh scattering, where sunlight is scattered by the tiny air molecules in the atmosphere. Blue light is scattered more intensely than other colors, making it spread across the sky and reach our eyes.",
@@ -651,6 +753,28 @@ window.BROWNOUT = {
     0.7,
     0.43333333333333335,
     0.1,
+    0.0
+   ],
+   "top4": [
+    0.8333333333333334,
+    0.8333333333333334,
+    0.8333333333333334,
+    0.8333333333333334,
+    0.8333333333333334,
+    0.8333333333333334,
+    0.8333333333333334,
+    0.8333333333333334,
+    0.8333333333333334,
+    0.8333333333333334,
+    0.8333333333333334,
+    0.8166666666666667,
+    0.8333333333333334,
+    0.8333333333333334,
+    0.8666666666666667,
+    0.85,
+    0.7666666666666667,
+    0.5666666666666667,
+    0.08333333333333333,
     0.0
    ],
    "all": [
